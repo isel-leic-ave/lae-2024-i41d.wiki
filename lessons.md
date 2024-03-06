@@ -2,6 +2,10 @@
 * _26-02-2024_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#aula-01)
 * _28-02-2024_ - [Lesson 02 - Metadata, Classpath and Java Type System introduction](#aula-02)
 * _28-02-2024_ - [Lesson 03 - Members and static vs instance (non-static)](#aula-03)
+* _04-03-2024_ - [Lesson 04 - Boxing and Unboxing](#aula-04)
+* _06-03-2024_ - [Lesson 05 - Nested, Inner, Abstract classes, Virtual Methods](#aula-05)
+* _06-03-2024_ - [Lesson 06 - Anonymous Types](#aula-06)
+
 
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
 
@@ -56,3 +60,39 @@
   * (linux replace `;` by `:` on `-cp` (_classpath_))
 * **Object header** = **mark word** (used for hash, locks, GC, etc) + **class word** (class-specific metadata).
 * Fields alignment, reorder and padding gap.
+* **Immutable** values: 
+  * **constant** value calculated at **compile time**, e.g. Kotlin `const`
+  * **immutable**,  yet dynamically initializable
+
+## <a name="aula-04">Lesson 04 - Boxing and Unboxing</a>
+
+* Static initializer: initializes static fields.
+* Boxing and Unboxing.
+* Nested classes.
+* Inner classes: non-static in Java or inner in Kotlin.
+* Abstract classes cannot be directly instantiated.
+* Interfaces represent abstract types that cannot be instantiated too.
+* Override
+* Names collision and Member access ambiguity
+* Methods call resolution
+* Anonymous classes.
+
+## <a name="aula-05">Lesson 05 - Nested, Inner, Abstract classes, Virtual Methods</a>
+
+* **Nested** classes.
+* **Inner** classes: non-static in Java or `inner` in Kotlin.
+* **Abstract** classes cannot be directly instantiated.
+* **Interfaces** represent **abstract** types that cannot be instantiated too.
+* **Override** 
+* Names **collision** and Member access ambiguity
+* Methods call **resolution**: Fields, Methods, and Virtual Methods.
+
+## <a name="aula-06">Lesson 06 - Anonymous Types</a>
+
+* **Anonymous Classes** in Java
+* **Object Expressions** in Kotlin
+* Resulting types from compilation:
+  * Java: **always** includes a field `this$0` to the outer class (i.e. inner)
+  * Kotlin: **only** includes a field `this$0` if it uses the outer class scope.
+
+
