@@ -5,6 +5,9 @@
 * _04-03-2024_ - [Lesson 04 - Boxing and Unboxing](#aula-04)
 * _06-03-2024_ - [Lesson 05 - Nested, Inner, Abstract classes, Virtual Methods](#aula-05)
 * _06-03-2024_ - [Lesson 06 - Anonymous Types](#aula-06)
+* _11-03-2024_ - [Lesson 07 - Kotlin to Java type system](#aula-07)
+* _13-03-2024_ - [Lesson 08 - Object declarations](#aula-08)
+* _13-03-2024_ - [Lesson 09 - Kotlin Reflection](#aula-09)
 
 
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
@@ -95,4 +98,42 @@
   * Java: **always** includes a field `this$0` to the outer class (i.e. inner)
   * Kotlin: **only** includes a field `this$0` if it uses the outer class scope.
 
+## <a name="aula-07">Lesson 07 - Kotlin to Java type system</a>
 
+* Homework 2 - virtual and non-virtual methods.
+* Kotlin Class Members
+* Analyzing Kotin properties in JVM.
+* **There are NO properties in Java Type System**.
+* A Kotlin property may generate:
+  * Backing field
+  * Getter, i.e. function `get...` -- called with `invoke...` bytecode.
+  * Setter, i.e. function `set...` (if defined with `var`).
+* Top-level declarations
+* Extension functions
+
+## <a name="aula-08">Lesson 08 - Object declarations</a>
+
+* Singleton design pattern
+* `object` keyword:
+  * private constructor
+  * Singleton instance in static INSTANCE field;
+* **companion object** -  specific type of object declaration associated with its owner class.
+
+## <a name="aula-09">Lesson 09 - Kotlin Reflection</a>
+
+* **Reflection**  _object oriented_ API for _metadata_
+* **Reflection** `--->` _metadata_ `--->` **Type System**
+* **Type System**: _types have members_
+* **Kotlin Reflection API**: `KClass` `----->*` `KCallable`
+  * An instance of `KClass` may represent a **type** in Kotlin.
+  * An instance of `KCallable` may represent a **member** in Kotlin.
+* `KCallable` base type of `KFunction` and `KProperty`
+* `KProperty` and `KMutableProperty`
+* `KCallable` `----->*` `KParameter`
+* `KFunction` properties: `name`, `type`, `parameters` and `instanceParameter`.
+* `KParameter` property `kind`: `INSTANCE` versus `EXTENSION_RECEIVER`
+* `KParameter` property `isOptional`
+* `KClass`::`createInstance()`
+* `KFunction`::`call()`
+
+<a href="http://yuml.me/isel/preview/kotlin-reflect"><img src="https://yuml.me/isel/kotlin-reflect.svg"></a>
