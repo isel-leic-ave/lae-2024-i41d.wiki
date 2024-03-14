@@ -77,7 +77,7 @@ lesson09-TPC](https://github.com/isel-leic-ave/lae-2024-i41d/blob/main/lesson09-
 is designed to inspect and print the members of accessible types found in the
 classpath.
 
-The module [lesson09-TPC](https://github.com/isel-leic-ave/lae-2024-i41d/blob/main/lesson09-TPC/src/main/kotlin/pt/isel/App.kt)
+The module [lesson09-TPC](https://github.com/isel-leic-ave/lae-2024-i41d/blob/main/lesson09-TPC)
 contains some dummy classes in the resources folder to illustrate the functionality of this program.
 
 1. Analyze the program [App.kt from
