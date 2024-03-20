@@ -8,6 +8,9 @@
 * _11-03-2024_ - [Lesson 07 - Kotlin to Java type system](#aula-07)
 * _13-03-2024_ - [Lesson 08 - Object declarations](#aula-08)
 * _13-03-2024_ - [Lesson 09 - Kotlin Reflection](#aula-09)
+* _18-03-2024_ - [Lesson 10 - KClass, KType and classifier](#aula-10)
+* _20-03-2024_ - [Lesson 11 - NaiveMapper](#aula-11)
+* _20-03-2024_ - [Lesson 12 - Annotations](#aula-12)
 
 
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
@@ -140,3 +143,61 @@
 * `KFunction`::`call()`
 
 <a href="http://yuml.me/isel/preview/kotlin-reflect"><img src="https://yuml.me/isel/kotlin-reflect.svg"></a>
+
+
+## <a name="aula-10">Lesson 10 - KClass, KType and classifier</a>
+
+* To directly reference a `KType`, we use the `typeOf` function:
+  * e.g. `func.returnType != typeOf<Unit>()`
+* `KType` holds information about nullability and type arguments.
+* `KType` properties: `isMarkedNullable`, `arguments`, and `classifier`.
+  * `arguments` provide information about the type arguments (i.e. `List<KType>`)
+  * `classifier` provides a reference to the associated class (i.e. `KClassifier`).
+     * `KClassifier` is the base type of `KClass`
+***
+* Implement an utility extension `Appendable.log(obj:Any)`
+* `isAccessible` - Provides a way to suppress JVM access checks for a callable.
+* Test with Kotlin domain classes and Java domain classes
+* `Appendable.logGetters(obj:Any)` in Kotlin to inspect Java getters:
+  * methods with prefix `get`
+  * a single argument corresponding to the instance parameter
+  * return type different from `Unit`:
+  * e.g. `m.returnType.classifier != Unit::class`
+
+## <a name="aula-11">Lesson 11 - NaiveMapper</a>
+
+* `NaiveMapper`, takes inspiration from libraries like `AutoMapper` or `MapStruct`:
+  * Simplify the process of mapping data between objects of different types by
+    copying values from properties of one object to corresponding properties of
+    another object.
+  * Offers an extension function like `Any.mapTo(dest: KClass<*>): Any `
+* 1st version - through mutable properties (i.e. `KMutableProperty`):
+  * The destination type must have a parameterless constructor
+  * The source and destination properties share the *same name and type*
+  * The destination properties are *mutable*
+* 2nd version - through constructor parameters:
+  * Call constructor via: `fun call(vararg args: Any?): R`
+
+## <a name="aula-12">Lesson 12 - Annotations</a>
+
+* 3rd version - avoid Reflect on mapping function:
+  * `NaiveMapper<T : Any>(val srcKlass: KClass<*>, val destKlass: KClass<T>)`:
+     * Look for matching properties once in initalization
+  * `fun mapFrom(source: Any): T` - instantiate `destKlass` with values from `source`
+***
+* **Annotations** in the JVM are a **form of metadata** that can be added to Java classes, methods, fields, and other program elements.
+* **Annotations** are **strongly typed**
+* Each annotation inherits from `java.lang.annotation.Annotation`
+* E.g. JUnit annotation `@Test` corresponds to the following type:
+```java
+public interface org.junit.Test extends java.lang.annotation.Annotation{...}
+```
+* Kotlin Reflect API on annotations:
+  * `annotations: List<Annotation>`
+  * `findAnnotation<T>(): T`
+  * `hasAnnotation<T>(): Bool`
+* When a Kotlin member generates multiple Java members, there are multiple potential locations.
+* Use **site target** to explicitly specify the destination location within the metadata:
+  * e.g. `@property:MapProp("from") val country: String`
+* Specify the allowed elements with the `@Target` annotation.
+* Enhance `NaiveMapper` to map properties to parameters with different name through the annotation `@MapProp`
