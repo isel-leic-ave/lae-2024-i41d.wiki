@@ -177,14 +177,13 @@
   * The destination properties are *mutable*
 * 2nd version - through constructor parameters:
   * Call constructor via: `fun call(vararg args: Any?): R`
-
-## <a name="aula-12">Lesson 12 - Annotations</a>
-
 * 3rd version - avoid Reflect on mapping function:
   * `NaiveMapper<T : Any>(val srcKlass: KClass<*>, val destKlass: KClass<T>)`:
      * Look for matching properties once in initalization
   * `fun mapFrom(source: Any): T` - instantiate `destKlass` with values from `source`
-***
+
+## <a name="aula-12">Lesson 12 - Annotations</a>
+
 * **Annotations** in the JVM are a **form of metadata** that can be added to Java classes, methods, fields, and other program elements.
 * **Annotations** are **strongly typed**
 * Each annotation inherits from `java.lang.annotation.Annotation`
