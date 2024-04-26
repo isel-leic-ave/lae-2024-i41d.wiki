@@ -12,11 +12,18 @@
 * _20-03-2024_ - [Lesson 11 - NaiveMapper](#aula-11)
 * _20-03-2024_ - [Lesson 12 - Annotations](#aula-12)
 * _26-03-2024_ - Lesson 13 - Lab 01 - Trab 1
-* _28-03-2024_ - Lesson 14 - Lab 02 - Trab 2
+* _28-03-2024_ - Lesson 14 - Lab 02 - Trab 1
 * _28-03-2024_ - [Lesson 15 - Reflect Generics](#aula-14)
-* _08-04-2024_ - Lesson 16 - Lab 01 - Trab 3
-* _10-04-2024_ - Lesson 17 - Lab 02 - Trab 4
+* _08-04-2024_ - Lesson 16 - Lab 03 - Trab 1
+* _10-04-2024_ - Lesson 17 - Lab 04 - Trab 1
 * _10-04-2023_ - [Lesson 18 -  Reflection Exercises](#aula-18)
+* _15-04-2023_ - [Lesson 19 -  Bytecode](#aula-19)
+* _17-04-2023_ - [Lesson 20 -  Metaprogramming and Cojen Maker](#aula-20)
+* _17-04-2023_ - [Lesson 21 -  NaiveMapper Dynamic](#aula-21)
+* _22-04-2024_ - Lesson 22 - Lab 05 - Trab 2
+* _24-04-2024_ - Lesson 23 - Lab 06 - Trab 2
+* _24-04-2024_ - Lesson 24 - Lab 07 - Trab 2
+
 
 
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
@@ -311,3 +318,49 @@ assertTrue { cmp.compare(p4, p5) < 0 } // 11000 is < 17000
 </td>
 </tr>
 </table>
+
+
+## <a name="aula-19">Lesson 19 -  Bytecode</a>
+
+* Evaluations Stack
+* Local variables and Arguments
+* Constant Pool
+* 16-bit index into the constant pool
+* Load and store opcodes
+* Shortcut opcode forms
+* Arithmetic
+* Execution Flow
+* **Reference Types** are _instantiated_ in bytecode with:
+  * `new` - _Allocates_ storage on Heap, initializes space and the object's header, and returns the reference to newbie object.
+  * `invokespecial` - Call to class `<init>` method (corresponding to constructor).
+* Instantiating a refence type, e.g. `Student(765134, "Ze Manel")` may produce in bytecode:
+```
+new           #8   // class Student
+dup                // duplicates the value on top of the stack
+...                // One load (push) for each parameter of <init> (constructor)
+invokespecial #14  // Method Student."<init>"
+```
+
+## <a name="aula-20">Lesson 20 -  Meta-programming and Cojen Maker</a>
+
+* Introduction to Metaprograming and dynamic code generation;
+* Cojen Maker API: `ClassMaker`, `MethodMaker`, `FieldMaker`
+* `finish(): Class`, `finishTo(OutputStream)`
+
+## <a name="aula-21">Lesson 21 -  DynamicMapper with Cojen Maker</a>
+
+* New Dynamic Mapper that suppresses Reflect on:
+  1. Getting properties from source object
+  2. Instantiating the target class
+* Common base interface for `NaiveMapper` and Dynamic Mappers:
+  * `interface Mapper<T> { fun mapFrom(source: Any): T }`
+* **NOTE**:
+  * There is a **single** `NaiveMapper` class using Reflect
+  * There are **different** Mapper classes dynamically generated for each pair `srcKlass to destKlass`
+* Each Dynamic Mapper has a different implementation of `mapFrom`.
+***
+Java Reflect `<interop>` Kotlin Reflect:
+* Annotation `@JvmOverloads` -- Instructs the Kotlin compiler to generate overloads for a function that substitute default parameter values.
+* `javac -parameters` - Generates metadata for reflection on method parameters.
+  * Gradle : `tasks.compileKotlin { kotlinOptions { javaParameters = true } }`
+
