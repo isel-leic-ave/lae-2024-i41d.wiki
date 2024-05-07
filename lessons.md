@@ -23,6 +23,10 @@
 * _22-04-2024_ - Lesson 22 - Lab 05 - Trab 2
 * _24-04-2024_ - Lesson 23 - Lab 06 - Trab 2
 * _24-04-2024_ - Lesson 24 - Lab 07 - Trab 2
+* _29-04-2024_ - Lesson 25 - Lab 08 - Trab 2
+* _06-05-2023_ - [Lesson 26 - Sequences](#aula-26)
+* _08-05-2023_ - [Lesson 27 - Lazy processing, generators and `yield` operator](#aula-27)
+
 
 
 
@@ -364,3 +368,62 @@ Java Reflect `<interop>` Kotlin Reflect:
 * `javac -parameters` - Generates metadata for reflection on method parameters.
   * Gradle : `tasks.compileKotlin { kotlinOptions { javaParameters = true } }`
 
+
+## <a name="aula-26">Lesson 26 - Sequences</a>
+
+* [**Collection Pipeline**](https://martinfowler.com/articles/collection-pipeline/) -
+  "_organize some computation as a sequence of operations which compose by taking
+  a collection as output of one operation and feeding it into the next._"
+  * e.g. **method chaining**: 
+    * `students.filter(...).map(...).distinct(...).count()`
+  * e.g. **nested function**:
+    * `(count(remove-duplicates(mapcar #'map-function(remove-if-not ...))))`
+* Collection pipeline: 
+  * `Data Source` `-->` `Intermediate Operation*` `-->` `Terminal Operation`
+  * May have many _intermediate operations_.
+  * After the _terminal operation_ we cannot chain any  intermediate operation.
+* May distinguish by:
+  * **Idiom** of combining functions: _method chain_ versus _nested functions_
+  * API methods **names**: e.g. `filter`, `drop`, `reduce`, etc versus `where`, `skip`, `fold`, etc (in Dart)
+  * **Eager** versus **Lazy**, e.g. JavaScript **Array** methods versus Java `java.util.stream`
+***
+* **Query Example**: `Distinct weather descriptions in rainy days`.
+```kotlin
+weatherData
+  .map { it.weatherDesc }
+  .filter { it.lowercase().contains("rain") }
+  .distinct()
+```
+```kotlin
+weatherData
+  .filter { it.weatherDesc.lowercase().contains("rain") }
+  .map { it.weatherDesc }
+  .distinct()
+```
+* The **order** of _intermediate operations_ in the pipeline `=>` may **impact the total number of iterations**.
+* Custom implementation of an equivalent `eagerMap` and `eagerFilter`.
+***
+* Kotlin 2 distinct APIs for _collections pipeline_: `Iterable` _versus_ `Sequence`
+* `Iterable` and Collections are _eager_ with **horizontal** processing
+* `Sequence` should be _lazy_ with **vertical** processing and **can be** infinite.
+* **Marble diagrams**:
+  * **Time/Data is horizontally** from left to right.
+  * **Operations flow vertically**, representing the sequence of operations applied to the data stream
+
+## <a name="aula-27">Lesson 27 - Lazy processing, generators and `yield` operator</a>
+
+* Implementing `lazyMap` and `lazyFilter` equivalent to the **lazy** version of `map` and `filter` for `Sequence`
+* Explicit implementation of interface `Iterator`for `lazyMap` and `lazyFilter`.
+  * Using auxiliary state for filter: `FilterIteratorState { NotReady, Ready, Finish}`
+***
+* [Generator](https://en.wikipedia.org/wiki/Generator_(computer_programming)):
+  * Like a function that can produce a _sequence of values_, **instead** of returning a _single value_.
+  * Uses the `yield` keyword to produce and return the next item in the sequence to the caller.
+  * Computation is **suspended** at `yield` and **resumes** upon the caller's request for the next item (`next()`).
+* A generator **can remain suspended indefinitely** without being resumed from its caller.
+* [`sequence`](https://kotlinlang.org/docs/sequences.html#from-chunks) - Builds a Sequence lazily _yielding_ values one by one.
+* `suspend fun yield(value: T)` - Yields a value to the `Iterator` being built and **suspends** until the next value is requested.
+* Example: Implementing alternative `yieldFilter` in 3 lines using the yield.
+***
+* Homework:
+  * Implement `lazyDistinct` and `yieldDistinct` using an explicit Iterator implementation and the Kotlin `yield` feature, respectively.
