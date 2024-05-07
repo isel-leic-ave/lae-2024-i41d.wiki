@@ -132,3 +132,14 @@ var Point.y: kotlin.Int
 fun Point.print(): kotlin.Unit
 fun Point.equals(kotlin.Any?): kotlin.Boolean
 ```
+
+## Homework 04 - Cojen Maker (_15-4-202_)
+
+Replace the reflect invocation to `mul` in `lesson20-cojen-maker` with an interface call.
+To that end, make the dynamic type implement an interface with a method `int mul(int)`and
+then you may cast `receiver` to your interface and call `mull` directly.
+
+## Homework 05 - `eagerDistinct` (_06-5-2024_)
+
+Implement `eagerDistinct`.
+
