@@ -26,8 +26,7 @@
 * _29-04-2024_ - Lesson 25 - Lab 08 - Trab 2
 * _06-05-2023_ - [Lesson 26 - Sequences](#aula-26)
 * _08-05-2023_ - [Lesson 27 - Lazy processing, generators and `yield` operator](#aula-27)
-
-
+* _08-05-2023_ - [Lesson 28 - Exercises with lazy sequences](#aula-28)
 
 
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
@@ -374,6 +373,11 @@ Java Reflect `<interop>` Kotlin Reflect:
 * [**Collection Pipeline**](https://martinfowler.com/articles/collection-pipeline/) -
   "_organize some computation as a sequence of operations which compose by taking
   a collection as output of one operation and feeding it into the next._"
+* Advantages: 
+  * Composability
+  * Expressivity/Readability
+  * Extensibility
+* Alternative pipelines idioms:
   * e.g. **method chaining**: 
     * `students.filter(...).map(...).distinct(...).count()`
   * e.g. **nested function**:
@@ -421,11 +425,16 @@ weatherData
   * Using auxiliary state for filter: `FilterIteratorState { NotReady, Ready, Finish}`
 ***
 * [Generator](https://en.wikipedia.org/wiki/Generator_(computer_programming)):
-  * Like a function that can produce a _sequence of values_, **instead** of returning a _single value_.
-  * Uses the `yield` keyword to produce and return the next item in the sequence to the caller.
-  * Computation is **suspended** at `yield` and **resumes** upon the caller's request for the next item (`next()`).
+  * Like a function, but  **instead** of returning a _single value_,  it produces a _sequence of values_.
+  * Uses the `yield` keyword to return the next item in the sequence to the caller.
+  * Computation is **suspended** at `yield` and **resumed** when the caller requests the next item (`next()`).
 * A generator **can remain suspended indefinitely** without being resumed from its caller.
 * [`sequence`](https://kotlinlang.org/docs/sequences.html#from-chunks) - Builds a Sequence lazily _yielding_ values one by one.
 * `suspend fun yield(value: T)` - Yields a value to the `Iterator` being built and **suspends** until the next value is requested.
 * Example: Implementing alternative `yieldFilter` in 3 lines using the yield.
 
+
+## <a name="aula-28">Lesson 28 - Exercises with lazy sequences</a>
+
+1. `fun <T> Sequence<T>.concat(other: Sequence<T>) = Sequence<T>`
+2. `fun <T : Any?> Sequence<T>.collapse() = Sequence<T>`
