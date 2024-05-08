@@ -418,12 +418,16 @@ weatherData
   * Implement `eagerDistinct`.
 
 
-## <a name="aula-27">Lesson 27 - Lazy processing, generators and `yield` operator</a>
+## <a name="aula-27">Lesson 27 - Lazy processing</a>
 
-* Implementing `lazyMap` and `lazyFilter` equivalent to the **lazy** version of `map` and `filter` for `Sequence`
-* Explicit implementation of interface `Iterator`for `lazyMap` and `lazyFilter`.
-  * Using auxiliary state for filter: `FilterIteratorState { NotReady, Ready, Finish}`
-***
+* Implement `eagerDistinct`.
+* Implementing `lazyMap` equivalent to the **lazy** version of `map`
+* Explicit implementation of interface `Iterator`for `lazyMap`
+* _Exercise_: Implement `lazyDistinct`
+* Explicit implementation of interface `Iterator`for `lazyDistinct`
+
+## <a name="aula-28">Lesson 28 - Generators and `yield` operator</a>
+
 * [Generator](https://en.wikipedia.org/wiki/Generator_(computer_programming)):
   * Like a function, but  **instead** of returning a _single value_,  it produces a _sequence of values_.
   * Uses the `yield` keyword to return the next item in the sequence to the caller.
@@ -431,10 +435,9 @@ weatherData
 * A generator **can remain suspended indefinitely** without being resumed from its caller.
 * [`sequence`](https://kotlinlang.org/docs/sequences.html#from-chunks) - Builds a Sequence lazily _yielding_ values one by one.
 * `suspend fun yield(value: T)` - Yields a value to the `Iterator` being built and **suspends** until the next value is requested.
-* Example: Implementing alternative `yieldFilter` in 3 lines using the yield.
-
-
-## <a name="aula-28">Lesson 28 - Exercises with lazy sequences</a>
-
+* Example: Implementing alternative `suspendDistinct` in 4 lines using the yield.
+***
+**Exercises with lazy sequences:**
 1. `fun <T> Sequence<T>.concat(other: Sequence<T>) = Sequence<T>`
-2. `fun <T : Any?> Sequence<T>.collapse() = Sequence<T>`
+2. `fun <T : Any?> Sequence<T>.collapse() = Sequence<T>` - merges series of adjacent elements
+
