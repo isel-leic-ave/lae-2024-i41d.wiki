@@ -30,7 +30,11 @@
 * _13-05-2023_ - [Lesson 29 - Benchmarking](#aula-29)
 * _15-05-2024_ - Lesson 30 - Lab 08 - Trab 3
 * _15-05-2024_ - Lesson 31 - Lab 09 - Trab 3
+* _20-05-2024_ - [Lesson 32 - Deconstructing yield and Suspend Functions](#aula-32)
+* _22-05-2024_ - [Lesson 33 - Lazy Iterator Builder with Suspend Functions](#aula-33)
+* _22-05-2024_ - Lesson 34 - Lab 10 - Trab 3
 
+***
 
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
 
@@ -479,4 +483,27 @@ weatherData
   * `-w` - each warm-up iteration duration
   * `-r` - each iteration duration
   * `-tu` - time unit
+
+## <a name="aula-32">Lesson 32 - Deconstructing yield and Suspend Functions</a>
+
+* `Continuation<T>`
+* `resumeWith(result: Result<Unit>)`
+* Suspension points and State Machine
+* Example cast `fetchSuspend(String)` in `fetchCps(url: String, onComplete: Continuation<String>): Any` 
+* Example cast `fetchCps(url: String, onComplete: Continuation<String>): Any` to:
+  * `suspend (String) -> String`
+* Example state machine in `fetchManyCps`
+* Turn lazy in: `fetchManyCpsLazy(...) : Sequence<String>`
+* Implement `FetchManyCpsIterator(): Continuation<String>, Iterator<String>`
+
+## <a name="aula-33">Lesson 33 - Lazy Iterator Builder with Suspend Functions</a>
+
+* Implement `FetchManySuspendIterator` field `nextContinuation` to resume `block()`
+* Leverage `suspend points` to capture `Continuation` on yield.
+* Breakdown `FetchManySuspendIterator` bytecode:
+  * `TABLESWITCH`
+  * anonymous inner class `FetchManySuspendIterator$block$1`
+  * `FetchManySuspendIterator$block$1` field `label`
+  * `FetchManySuspendIterator$block$1` fun `invokeSuspend` => `block()`
+
 
